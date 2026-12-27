@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>LaboboboboShop</title>
+  <meta name="description" content="Contactez LaboboboboShop et envoyez votre demande ou commande.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f5f5f5;
+      color: #171717;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: min(100%, 540px);
+      padding: 30px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 20px;
+      box-shadow: 0 14px 45px rgba(0,0,0,.06);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .intro {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      background: #171717;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+    }
+
+    #status {
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: #b42318;
+    }
+
+    .note {
+      margin-top: 20px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <p>BIENVENUE</p>
+
+    <h1>LaboboboboShop</h1>
+
+    <p class="intro">
+      Une question ou une commande ?
+      Remplissez le formulaire ci-dessous.
+      Votre demande sera transmise à notre équipe.
+    </p>
+
+    <form id="shopForm">
+
+      <label for="name">Nom</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        maxlength="100"
+        required
+      >
+
+      <label for="email">Adresse e-mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        maxlength="200"
+        required
+      >
+
+      <label for="message">Votre commande ou votre message</label>
+      <textarea
+        id="message"
+        name="message"
+        maxlength="3000"
+        placeholder="Décrivez votre demande..."
+        required
+      ></textarea>
+
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Ne pas remplir</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        >
+      </div>
+
+      <button id="submitButton" type="submit">
+        Envoyer ma demande
+      </button>
+
+      <p id="status" role="status" aria-live="polite"></p>
+
+    </form>
+
+    <p class="note">
+      Vos informations sont utilisées pour répondre à votre demande.
+      N'inscrivez pas de données bancaires ou de mots de passe.
+    </p>
+
+  </main>
+
+  <script>
+
+    // Adresse Cloudflare à compléter après création du Worker.
+    const WORKER_URL =
+      "https://REMPLACER-PAR-VOTRE-WORKER.workers.dev/submit";
+
+    const form = document.getElementById("shopForm");
+    const button = document.getElementById("submitButton");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      status.textContent = "";
+      status.className = "";
+
+      // Protection anti-spam
+      if (form.elements.website.value) return;
+
+      if (WORKER_URL.includes("REMPLACER-PAR-VOTRE-WORKER")) {
+        status.textContent =
+          "Le formulaire est en préparation. L'envoi sera activé après la configuration Cloudflare.";
+        status.className = "error";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Envoi en cours...";
+
+      const payload = {
+        name: form.elements.name.value.trim(),
+        email: form.elements.email.value.trim(),
+        message: form.elements.message.value.trim()
+      };
+
+      try {
+
+        const response = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.ok) {
+          throw new Error("Échec de l'envoi");
+        }
+
+        form.reset();
+
+        status.textContent =
+          "Merci ! Votre demande a bien été envoyée.";
+
+        status.className = "success";
+
+      } catch (error) {
+
+        status.textContent =
+          "Impossible d'envoyer votre demande. Veuillez réessayer.";
+
+        status.className = "error";
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent = "Envoyer ma demande";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
