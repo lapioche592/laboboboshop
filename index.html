@@ -1,447 +1,297 @@
+
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="theme-color" content="#171717">
-
-<title>LaboboboboShop | Boutique</title>
-
+<title>LaboboboboShop</title>
 <style>
-
 *{box-sizing:border-box}
-
 body{margin:0;background:#f6f4f1;color:#222;font-family:Arial,sans-serif}
-
-header{background:#171717;color:white;text-align:center;padding:32px 16px}
-
-header h1{margin:0;font-size:30px}
-
+header{background:#171717;color:white;text-align:center;padding:35px 15px}
+header h1{font-size:30px;margin:0}
 header p{color:#ddd}
-
-main{max-width:1100px;margin:auto;padding:22px 15px}
-
-h2{margin-top:30px}
-
+nav{position:sticky;top:0;z-index:5;background:white;padding:12px 15px;display:flex;justify-content:center;gap:12px;box-shadow:0 2px 8px #0001}
+nav a{color:#171717;text-decoration:none;font-weight:bold}
+.cart-count{background:#171717;color:white;border-radius:20px;padding:4px 10px}
+main{max-width:1100px;margin:auto;padding:20px 15px}
+h2{margin-top:32px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-
-.product,.panel{background:white;border-radius:14px;padding:15px;box-shadow:0 3px 15px #0000000c}
-
-.product img{width:100%;height:210px;object-fit:contain;background:#f5f5f5;border-radius:10px}
-
-.product h3{margin:12px 0 6px}
-
-.price{font-weight:bold;font-size:18px}
-
-.quantity{display:flex;align-items:center;gap:12px;margin:12px 0}
-
-.quantity button,.remove{border:0;border-radius:7px;padding:8px 13px;cursor:pointer}
-
-.add,.submit{width:100%;background:#171717;color:white;border:0;border-radius:8px;padding:13px;font-weight:bold;cursor:pointer}
-
-button:disabled{opacity:.5;cursor:not-allowed}
-
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
-
-.remove{background:#fce8e8;color:#a11}
-
-.total{font-size:22px;font-weight:bold;text-align:right;margin-top:18px}
-
-label{display:block;font-weight:bold;margin:14px 0 6px}
-
+.product,.panel{background:white;border-radius:15px;padding:15px;box-shadow:0 3px 15px #0000000c}
+.product img{width:100%;height:220px;object-fit:contain;background:#f5f5f5;border-radius:10px}
+.product h3{margin:13px 0 7px}
+.price{font-size:18px;font-weight:bold}
+.quantity{display:flex;align-items:center;gap:12px;margin:13px 0}
+.quantity button,.remove{border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:17px}
+.add,.submit{width:100%;background:#171717;color:white;border:0;border-radius:9px;padding:13px;font-weight:bold;cursor:pointer}
+.add.added{background:#187b45}
+button:disabled{opacity:.5}
+.cart-item{display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:13px 0}
+.cart-item img{width:65px;height:65px;object-fit:contain;background:#f5f5f5;border-radius:8px}
+.cart-item .quantity{margin:5px 0}
+.cart-item .quantity button{padding:5px 10px}
+.remove{background:#fce8e8;color:#a11;font-size:13px}
+.total{font-size:23px;font-weight:bold;text-align:right;margin-top:18px}
+label{display:block;font-weight:bold;margin:15px 0 6px}
 input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px}
-
 textarea{min-height:100px}
-
-.small{color:#777;font-size:13px}
-
+.small{color:#777;font-size:13px;line-height:1.5}
+.empty{text-align:center;padding:25px;color:#777}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#187b45;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 5px 20px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:20;text-align:center;width:max-content;max-width:90%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 #status{line-height:1.5}
-
-footer{text-align:center;padding:25px;color:#777}
-
+footer{text-align:center;padding:30px;color:#777}
+@media(max-width:500px){
+ .cart-item{grid-template-columns:50px 1fr auto;gap:8px}
+ .cart-item img{width:50px;height:50px}
+ .cart-item .quantity{gap:6px}
+ .cart-item .quantity button{padding:5px 8px}
+}
 </style>
-
 </head>
-
 <body>
 
 <header>
-
-  <h1>LaboboboboShop</h1>
-
-  <p>Bienvenue dans notre boutique de parfums</p>
-
+<h1>LaboboboboShop</h1>
+<p>Bienvenue dans notre boutique de parfums ❤️</p>
 </header>
 
+<nav>
+<a href="#boutique">Boutique</a>
+<a href="#panier">Mon panier <span class="cart-count" id="cartCount">0</span></a>
+</nav>
+
 <main>
+<h2 id="boutique">🌸 Nos parfums</h2>
+<p class="small">Choisis tes parfums et ajoute-les à ton panier.</p>
+<div class="products" id="products"></div>
 
-  <h2>Nos parfums</h2>
+<h2 id="panier">🛒 Mon panier</h2>
+<section class="panel">
+<div id="cart"></div>
+<div class="total" id="total">Total : 0,00 €</div>
+<p class="small">Tu peux modifier les quantités ou supprimer un article avant de commander.</p>
+</section>
 
-  <div class="products" id="products"></div>
+<h2 id="commande">📦 Finaliser ma commande</h2>
+<section class="panel">
+<form id="orderForm">
+<label for="pseudo">Ton pseudo</label>
+<input id="pseudo" maxlength="100" required>
 
-  <h2>Mon panier</h2>
+<label for="snap">Ton pseudo Snapchat</label>
+<input id="snap" maxlength="100" required>
 
-  <section class="panel">
+<label for="address">Adresse de livraison</label>
+<textarea id="address" maxlength="500" required></textarea>
 
-    <div id="cart"><p class="small">Ton panier est vide.</p></div>
+<label for="date">Date souhaitée de livraison</label>
+<input id="date" type="date" required>
 
-    <div class="total" id="total">Total : 0,00 €</div>
+<label for="moment">Moment souhaité</label>
+<select id="moment" required>
+<option value="">Choisir un moment</option>
+<option>Matin</option>
+<option>Midi</option>
+<option>Après-midi</option>
+<option>Soir</option>
+<option>À convenir ensemble</option>
+</select>
 
-  </section>
+<label for="details">Informations complémentaires</label>
+<textarea id="details" maxlength="2000" placeholder="Une précision pour ta commande ?"></textarea>
 
-  <h2>Finaliser ma commande</h2>
-
-  <section class="panel">
-
-    <form id="orderForm">
-
-      <label for="pseudo">Ton pseudo</label>
-
-      <input id="pseudo" maxlength="100" required>
-
-      <label for="snap">Ton pseudo Snapchat</label>
-
-      <input id="snap" maxlength="100" required>
-
-      <label for="address">Adresse de livraison</label>
-
-      <textarea id="address" maxlength="500" required></textarea>
-
-      <label for="date">Date souhaitée de livraison</label>
-
-      <input id="date" type="date" required>
-
-      <label for="moment">Moment souhaité</label>
-
-      <select id="moment" required>
-
-        <option value="">Choisir un moment</option>
-
-        <option>Matin</option>
-
-        <option>Midi</option>
-
-        <option>Après-midi</option>
-
-        <option>Soir</option>
-
-        <option>À convenir ensemble</option>
-
-      </select>
-
-      <label for="details">Informations complémentaires</label>
-
-      <textarea id="details" maxlength="2000"
-
-        placeholder="Une précision pour ta commande ?"></textarea>
-
-      <p class="small">
-
-        Vérifie ton panier et tes informations avant d'envoyer ta commande.
-
-      </p>
-
-      <button class="submit" id="submitButton" type="submit">
-
-        Envoyer ma commande
-
-      </button>
-
-      <p id="status" role="status" aria-live="polite"></p>
-
-    </form>
-
-  </section>
-
+<button class="submit" id="submitButton" type="submit">Valider ma commande</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+</section>
 </main>
 
 <footer>LaboboboboShop · Merci pour ta confiance ❤️</footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+const WORKER_URL="https://laboboboboshop1.blaisealaise6.workers.dev/submit";
 
-const WORKER_URL =
-
-  "https://laboboboboshop1.blaisealaise6.workers.dev/submit";
-
-// Modifie les prix ici quand tu les connaîtras.
-
-const products = [
-
-  {id:1,name:"Parfum 1",image:"parfum1.png",price:0},
-
-  {id:2,name:"Parfum 2",image:"parfum2.png",price:0},
-
-  {id:3,name:"Parfum 3",image:"parfum3.png",price:0},
-
-  {id:4,name:"Parfum 4",image:"parfum4.png",price:0},
-
-  {id:5,name:"Parfum 5",image:"parfum5.png",price:0},
-
-  {id:6,name:"Parfum 6",image:"parfum6.png",price:0},
-
-  {id:7,name:"Parfum 7",image:"parfum7.png",price:0},
-
-  {id:8,name:"Parfum 8",image:"parfum8.png",price:0},
-
-  {id:9,name:"Parfum 9",image:"parfum9.png",price:0},
-
-  {id:10,name:"Parfum 10",image:"parfum10.png",price:0}
-
+const products=[
+{id:1,name:"Parfum 1",image:"parfum1.png",price:0},
+{id:2,name:"Parfum 2",image:"parfum2.png",price:0},
+{id:3,name:"Parfum 3",image:"parfum3.png",price:0},
+{id:4,name:"Parfum 4",image:"parfum4.png",price:0},
+{id:5,name:"Parfum 5",image:"parfum5.png",price:0},
+{id:6,name:"Parfum 6",image:"parfum6.png",price:0},
+{id:7,name:"Parfum 7",image:"parfum7.png",price:0},
+{id:8,name:"Parfum 8",image:"parfum8.png",price:0},
+{id:9,name:"Parfum 9",image:"parfum9.png",price:0},
+{id:10,name:"Parfum 10",image:"parfum10.png",price:0}
 ];
 
-const cart = {};
+const cart={};
+const selectedQty={};
+let toastTimer;
+products.forEach(p=>selectedQty[p.id]=1);
 
-const money = n => n.toLocaleString("fr-FR", {
+const money=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
 
-  style:"currency",currency:"EUR"
-
-});
-
-function renderProducts(){
-
-  document.getElementById("products").innerHTML =
-
-    products.map(p => `
-
-      <article class="product">
-
-        <img src="${p.image}" alt="${p.name}"
-
-          onerror="this.style.opacity='.15'">
-
-        <h3>${p.name}</h3>
-
-        <div class="price">${p.price > 0 ? money(p.price) : "Prix à définir"}</div>
-
-        <div class="quantity">
-
-          <button type="button" onclick="changeQty(${p.id},-1)">−</button>
-
-          <strong id="qty-${p.id}">1</strong>
-
-          <button type="button" onclick="changeQty(${p.id},1)">+</button>
-
-        </div>
-
-        <button class="add" type="button"
-
-          onclick="addToCart(${p.id})">Ajouter au panier</button>
-
-      </article>
-
-    `).join("");
-
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
 }
 
-const selectedQty = {};
+function renderProducts(){
+document.getElementById("products").innerHTML=products.map(p=>`
+<article class="product">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">${p.price>0?money(p.price):"Prix à définir"}</div>
+<div class="quantity">
+<button type="button" aria-label="Diminuer" onclick="changeSelected(${p.id},-1)">−</button>
+<strong id="qty-${p.id}">1</strong>
+<button type="button" aria-label="Augmenter" onclick="changeSelected(${p.id},1)">+</button>
+</div>
+<button class="add" id="add-${p.id}" type="button" onclick="addToCart(${p.id})">Ajouter au panier</button>
+</article>`).join("");
+}
 
-products.forEach(p => selectedQty[p.id] = 1);
-
-function changeQty(id,delta){
-
-  selectedQty[id] = Math.max(1,Math.min(99,selectedQty[id]+delta));
-
-  document.getElementById("qty-"+id).textContent=selectedQty[id];
-
+function changeSelected(id,delta){
+selectedQty[id]=Math.max(1,Math.min(99,selectedQty[id]+delta));
+document.getElementById("qty-"+id).textContent=selectedQty[id];
 }
 
 function addToCart(id){
+cart[id]=(cart[id]||0)+selectedQty[id];
+const qty=selectedQty[id];
+selectedQty[id]=1;
+document.getElementById("qty-"+id).textContent=1;
+renderCart();
 
-  cart[id]=(cart[id]||0)+selectedQty[id];
+const button=document.getElementById("add-"+id);
+button.textContent="Ajouté ✓";
+button.classList.add("added");
+showToast(products.find(p=>p.id===id).name+" ajouté au panier ✓");
 
-  selectedQty[id]=1;
+setTimeout(()=>{
+button.textContent="Ajouter au panier";
+button.classList.remove("added");
+},1600);
+}
 
-  document.getElementById("qty-"+id).textContent=1;
-
-  renderCart();
-
+function changeCart(id,delta){
+cart[id]=(cart[id]||0)+delta;
+if(cart[id]<=0)delete cart[id];
+renderCart();
 }
 
 function removeFromCart(id){
-
-  delete cart[id];
-
-  renderCart();
-
+const p=products.find(x=>x.id===id);
+delete cart[id];
+renderCart();
+showToast(p.name+" supprimé du panier");
 }
 
 function renderCart(){
+const entries=Object.entries(cart);
+const area=document.getElementById("cart");
+const count=entries.reduce((sum,[id,qty])=>sum+qty,0);
+document.getElementById("cartCount").textContent=count;
 
-  const entries=Object.entries(cart);
-
-  const area=document.getElementById("cart");
-
-  if(!entries.length){
-
-    area.innerHTML='<p class="small">Ton panier est vide.</p>';
-
-  }else{
-
-    area.innerHTML=entries.map(([id,qty])=>{
-
-      const p=products.find(x=>x.id===Number(id));
-
-      return `
-
-        <div class="cart-item">
-
-          <div><strong>${p.name}</strong><br>
-
-          ${qty} × ${money(p.price)}</div>
-
-          <button class="remove" type="button"
-
-            onclick="removeFromCart(${id})">Supprimer</button>
-
-        </div>`;
-
-    }).join("");
-
-  }
-
-  const total=entries.reduce((sum,[id,qty])=>{
-
-    const p=products.find(x=>x.id===Number(id));
-
-    return sum+p.price*qty;
-
-  },0);
-
-  document.getElementById("total").textContent="Total : "+money(total);
-
+if(!entries.length){
+area.innerHTML='<div class="empty">🛒<br>Ton panier est vide.<br>Ajoute un parfum pour commencer !</div>';
+}else{
+area.innerHTML=entries.map(([id,qty])=>{
+const p=products.find(x=>x.id===Number(id));
+return `
+<div class="cart-item">
+<img src="${p.image}" alt="${p.name}">
+<div>
+<strong>${p.name}</strong>
+<div class="small">${money(p.price)} / unité</div>
+<div class="quantity">
+<button type="button" aria-label="Diminuer la quantité" onclick="changeCart(${p.id},-1)">−</button>
+<strong>${qty}</strong>
+<button type="button" aria-label="Augmenter la quantité" onclick="changeCart(${p.id},1)">+</button>
+</div>
+</div>
+<button class="remove" type="button" onclick="removeFromCart(${p.id})">Supprimer</button>
+</div>`;
+}).join("");
 }
 
-document.getElementById("orderForm").addEventListener("submit",
+const total=entries.reduce((sum,[id,qty])=>{
+return sum+products.find(p=>p.id===Number(id)).price*qty;
+},0);
+document.getElementById("total").textContent="Total : "+money(total);
+}
 
-async event=>{
+document.getElementById("orderForm").addEventListener("submit",async event=>{
+event.preventDefault();
+const status=document.getElementById("status");
+const button=document.getElementById("submitButton");
+const entries=Object.entries(cart);
 
-  event.preventDefault();
+if(!entries.length){
+status.textContent="Ton panier est vide. Ajoute un parfum avant de commander.";
+return;
+}
 
-  const status=document.getElementById("status");
+if(entries.some(([id])=>products.find(p=>p.id===Number(id)).price<=0)){
+status.textContent="Les prix doivent être renseignés avant de commander.";
+return;
+}
 
-  const button=document.getElementById("submitButton");
+const items=entries.map(([id,quantity])=>{
+const p=products.find(x=>x.id===Number(id));
+return{name:p.name,quantity,unitPrice:p.price,subtotal:p.price*quantity};
+});
+const total=items.reduce((sum,p)=>sum+p.subtotal,0);
 
-  const entries=Object.entries(cart);
+const payload={
+order:{
+pseudo:document.getElementById("pseudo").value.trim(),
+snapchat:document.getElementById("snap").value.trim(),
+address:document.getElementById("address").value.trim(),
+deliveryDate:document.getElementById("date").value,
+deliveryMoment:document.getElementById("moment").value,
+details:document.getElementById("details").value.trim(),
+items,total
+}
+};
 
-  if(!entries.length){
+button.disabled=true;
+button.textContent="Envoi en cours...";
+status.textContent="Transmission de ta commande...";
+status.style.color="#555";
 
-    status.textContent="Ajoute au moins un parfum à ton panier.";
+try{
+const response=await fetch(WORKER_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(payload)
+});
+const result=await response.json().catch(()=>({}));
+if(!response.ok||!result.ok)throw new Error("Échec");
 
-    return;
-
-  }
-
-  if(products.some(p=>cart[p.id] && p.price<=0)){
-
-    status.textContent="Un ou plusieurs parfums ont encore un prix à définir.";
-
-    return;
-
-  }
-
-  const items=entries.map(([id,qty])=>{
-
-    const p=products.find(x=>x.id===Number(id));
-
-    return {
-
-      name:p.name,
-
-      quantity:qty,
-
-      unitPrice:p.price,
-
-      subtotal:p.price*qty
-
-    };
-
-  });
-
-  const total=items.reduce((sum,p)=>sum+p.subtotal,0);
-
-  const payload={
-
-    order:{
-
-      pseudo:document.getElementById("pseudo").value.trim(),
-
-      snapchat:document.getElementById("snap").value.trim(),
-
-      address:document.getElementById("address").value.trim(),
-
-      deliveryDate:document.getElementById("date").value,
-
-      deliveryMoment:document.getElementById("moment").value,
-
-      details:document.getElementById("details").value.trim(),
-
-      items,
-
-      total
-
-    }
-
-  };
-
-  status.textContent="Envoi de la commande...";
-
-  button.disabled=true;
-
-  try{
-
-    const response=await fetch(WORKER_URL,{
-
-      method:"POST",
-
-      headers:{"Content-Type":"application/json"},
-
-      body:JSON.stringify(payload)
-
-    });
-
-    const result=await response.json().catch(()=>({}));
-
-    if(!response.ok || !result.ok){
-
-      throw new Error("Échec de l'envoi");
-
-    }
-
-    status.textContent="Commande envoyée avec succès ! Merci ❤️";
-
-    status.style.color="green";
-
-    Object.keys(cart).forEach(id=>delete cart[id]);
-
-    renderCart();
-
-    event.target.reset();
-
-  }catch(error){
-
-    status.textContent="Impossible d'envoyer la commande. Réessaie plus tard.";
-
-    status.style.color="#b42318";
-
-  }finally{
-
-    button.disabled=false;
-
-  }
-
+status.textContent="Commande envoyée avec succès ! Merci ❤️";
+status.style.color="green";
+Object.keys(cart).forEach(id=>delete cart[id]);
+renderCart();
+event.target.reset();
+showToast("Commande envoyée avec succès ✓");
+}catch(error){
+status.textContent="Impossible d'envoyer la commande. Réessaie plus tard.";
+status.style.color="#b42318";
+}finally{
+button.disabled=false;
+button.textContent="Valider ma commande";
+}
 });
 
 renderProducts();
-
 renderCart();
-
 </script>
-
 </body>
-
 </html>
