@@ -254,6 +254,98 @@ footer{
  }
  .remove{padding:7px}
 }
+ /* ADAPTATION MOBILE */
+@media screen and (max-width:600px){
+
+ body{
+  background-attachment:scroll;
+ }
+
+ header{
+  padding:6px 10px;
+ }
+
+ .site-logo{
+  width:180px;
+  max-height:65px;
+ }
+
+ nav{
+  padding:12px 8px;
+  gap:25px;
+  font-size:14px;
+ }
+
+ main{
+  padding:12px;
+ }
+
+ h2{
+  font-size:21px;
+  margin-top:25px;
+ }
+
+ .products{
+  grid-template-columns:1fr;
+  gap:14px;
+ }
+
+ .product,.panel{
+  padding:13px;
+  width:100%;
+  min-width:0;
+ }
+
+ .product img{
+  height:210px;
+ }
+
+ .chips{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+ }
+
+ .chip{
+  padding:12px 5px;
+  font-size:14px;
+  width:100%;
+ }
+
+ .add,.submit{
+  padding:15px;
+  font-size:15px;
+ }
+
+ .cart-item{
+  grid-template-columns:48px minmax(0,1fr);
+  gap:9px;
+ }
+
+ .cart-item img{
+  width:48px;
+  height:48px;
+ }
+
+ .cart-item .remove{
+  grid-column:2;
+  justify-self:start;
+ }
+
+ .total{
+  font-size:21px;
+ }
+
+ input,textarea,select{
+  font-size:16px;
+ }
+
+ footer{
+  padding:20px 10px;
+  font-size:13px;
+ }
+
+}
 </style>
 </head>
 
