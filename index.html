@@ -4,79 +4,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#f8e1ef">
 <title>LaboboboboShop</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f6f4f1;color:#222;font-family:Arial,sans-serif}
-header{background:#171717;color:white;text-align:center;padding:35px 15px}
-header h1{font-size:30px;margin:0}
-header p{color:#ddd}
-nav{position:sticky;top:0;z-index:5;background:white;padding:12px 15px;display:flex;justify-content:center;gap:12px;box-shadow:0 2px 8px #0001}
-nav a{color:#171717;text-decoration:none;font-weight:bold}
-.cart-count{background:#171717;color:white;border-radius:20px;padding:4px 10px}
-main{max-width:1100px;margin:auto;padding:20px 15px}
-h2{margin-top:32px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.product,.panel{background:white;border-radius:15px;padding:15px;box-shadow:0 3px 15px #0000000c}
-.product img{width:100%;height:220px;object-fit:contain;background:#f5f5f5;border-radius:10px}
-.product h3{margin:13px 0 7px}
-.price{font-size:18px;font-weight:bold}
-.quantity{display:flex;align-items:center;gap:12px;margin:13px 0}
-.quantity button,.remove{border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:17px}
-.add,.submit{width:100%;background:#171717;color:white;border:0;border-radius:9px;padding:13px;font-weight:bold;cursor:pointer}
-.add.added{background:#187b45}
+
+body{
+ margin:0;
+ background:linear-gradient(rgba(255,249,252,.82),rgba(255,249,252,.88)),url("back.png") center/cover fixed;
+ color:#594b5b;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ background:rgba(248,225,239,.9);
+ text-align:center;
+ padding:25px 15px;
+ border-bottom:1px solid #ead4e5;
+}
+
+.site-logo{
+ width:min(280px,75vw);
+ max-height:130px;
+ object-fit:contain;
+}
+
+header p{color:#806a83}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:5;
+ background:rgba(255,255,255,.95);
+ padding:14px;
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ box-shadow:0 2px 8px #80608018;
+}
+
+nav a{
+ color:#765d7b;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.cart-count{
+ background:#d9b8d5;
+ color:#5d4562;
+ border-radius:20px;
+ padding:4px 10px;
+}
+
+main{
+ max-width:1100px;
+ margin:auto;
+ padding:20px 15px;
+}
+
+h2{color:#806080;margin-top:32px}
+
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+
+.product,.panel{
+ background:rgba(255,255,255,.95);
+ border:1px solid #f0e2ed;
+ border-radius:16px;
+ padding:16px;
+ box-shadow:0 3px 15px #80608012;
+}
+
+.product img{
+ width:100%;
+ height:230px;
+ object-fit:contain;
+ background:#fbf5fa;
+ border-radius:12px;
+}
+
+.product h3{color:#6d5571}
+
+.price{
+ font-size:22px;
+ font-weight:bold;
+ color:#946d91;
+ margin:12px 0;
+}
+
+.small{
+ color:#927f92;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.chips{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:15px 0;
+}
+
+.chip{
+ border:1px solid #dfc5dd;
+ background:#fffafd;
+ color:#765d7b;
+ padding:10px 15px;
+ border-radius:25px;
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.chip.selected{
+ background:#c99fc5;
+ color:white;
+ border-color:#c99fc5;
+}
+
+.add,.submit{
+ width:100%;
+ background:#c99fc5;
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:15px;
+}
+
+.add.added{background:#91b9a5}
+
 button:disabled{opacity:.5}
-.cart-item{display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:12px;border-bottom:1px solid #eee;padding:13px 0}
-.cart-item img{width:65px;height:65px;object-fit:contain;background:#f5f5f5;border-radius:8px}
-.cart-item .quantity{margin:5px 0}
-.cart-item .quantity button{padding:5px 10px}
-.remove{background:#fce8e8;color:#a11;font-size:13px}
-.total{font-size:23px;font-weight:bold;text-align:right;margin-top:18px}
-label{display:block;font-weight:bold;margin:15px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:16px}
+
+.cart-item{
+ display:grid;
+ grid-template-columns:60px 1fr auto;
+ align-items:center;
+ gap:12px;
+ border-bottom:1px solid #f0e7ef;
+ padding:14px 0;
+}
+
+.cart-item img{
+ width:60px;
+ height:60px;
+ object-fit:contain;
+ background:#fbf5fa;
+ border-radius:8px;
+}
+
+.quantity{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:8px 0;
+}
+
+.quantity button,.remove{
+ border:0;
+ border-radius:8px;
+ padding:8px 12px;
+ cursor:pointer;
+ background:#f0e1ef;
+ color:#705675;
+}
+
+.remove{
+ background:#f8e4e9;
+ color:#9b6175;
+ font-size:12px;
+}
+
+.total{
+ font-size:24px;
+ font-weight:bold;
+ text-align:right;
+ margin-top:20px;
+ color:#765878;
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ margin:15px 0 6px;
+ color:#765d7b;
+}
+
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #e6d6e5;
+ border-radius:8px;
+ font-size:16px;
+ background:#fffafd;
+ color:#594b5b;
+}
+
 textarea{min-height:100px}
-.small{color:#777;font-size:13px;line-height:1.5}
-.empty{text-align:center;padding:25px;color:#777}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#187b45;color:white;padding:14px 20px;border-radius:12px;box-shadow:0 5px 20px #0003;opacity:0;pointer-events:none;transition:.25s;z-index:20;text-align:center;width:max-content;max-width:90%}
-#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.empty{
+ text-align:center;
+ padding:25px;
+ color:#927f92;
+}
+
+#toast{
+ position:fixed;
+ bottom:22px;
+ left:50%;
+ transform:translate(-50%,20px);
+ background:#91b9a5;
+ color:white;
+ padding:14px 20px;
+ border-radius:12px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:20;
+ text-align:center;
+ max-width:90%;
+}
+
+#toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
 #status{line-height:1.5}
-footer{text-align:center;padding:30px;color:#777}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#927f92;
+}
+
 @media(max-width:500px){
- .cart-item{grid-template-columns:50px 1fr auto;gap:8px}
- .cart-item img{width:50px;height:50px}
- .cart-item .quantity{gap:6px}
- .cart-item .quantity button{padding:5px 8px}
+ .cart-item{
+  grid-template-columns:45px 1fr auto;
+  gap:7px;
+ }
+ .cart-item img{
+  width:45px;
+  height:45px;
+ }
+ .remove{padding:7px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>LaboboboboShop</h1>
-<p>Bienvenue dans notre boutique de parfums ❤️</p>
+ <img class="site-logo" src="logo.png" alt="Logo boutique">
+ <p>Bienvenue dans notre boutique ❤️</p>
 </header>
 
 <nav>
-<a href="#boutique">Boutique</a>
-<a href="#panier">Mon panier <span class="cart-count" id="cartCount">0</span></a>
+ <a href="#boutique">Boutique</a>
+ <a href="#panier">Mon panier <span class="cart-count" id="cartCount">0</span></a>
 </nav>
 
 <main>
-<h2 id="boutique">🌸 Nos parfums</h2>
-<p class="small">Choisis tes parfums et ajoute-les à ton panier.</p>
+
+<h2 id="boutique">✨ Nos produits</h2>
+<p class="small">Choisis ton produit, sélectionne ta quantité et ajoute-la au panier.</p>
+
 <div class="products" id="products"></div>
 
 <h2 id="panier">🛒 Mon panier</h2>
+
 <section class="panel">
-<div id="cart"></div>
-<div class="total" id="total">Total : 0,00 €</div>
-<p class="small">Tu peux modifier les quantités ou supprimer un article avant de commander.</p>
+ <div id="cart"></div>
+ <div class="total" id="total">Total : 0,00 €</div>
+ <p class="small">Tu peux ajouter plusieurs lots ou supprimer un article.</p>
 </section>
 
 <h2 id="commande">📦 Finaliser ma commande</h2>
+
 <section class="panel">
 <form id="orderForm">
+
 <label for="pseudo">Ton pseudo</label>
 <input id="pseudo" maxlength="100" required>
 
@@ -102,196 +314,367 @@ footer{text-align:center;padding:30px;color:#777}
 <label for="details">Informations complémentaires</label>
 <textarea id="details" maxlength="2000" placeholder="Une précision pour ta commande ?"></textarea>
 
-<button class="submit" id="submitButton" type="submit">Valider ma commande</button>
+<button class="submit" id="submitButton" type="submit">
+Valider ma commande
+</button>
+
 <p id="status" role="status" aria-live="polite"></p>
+
 </form>
 </section>
+
 </main>
 
 <footer>LaboboboboShop · Merci pour ta confiance ❤️</footer>
-<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="toast" role="status"></div>
 
 <script>
+
 const WORKER_URL="https://laboboboboshop1.blaisealaise6.workers.dev/submit";
 
-const products=[
-{id:1,name:"Parfum 1",image:"parfum1.png",price:10},
-{id:2,name:"Parfum 2",image:"parfum2.png",price:10},
-{id:3,name:"Parfum 3",image:"parfum3.png",price:10},
-{id:4,name:"Parfum 4",image:"parfum4.png",price:10},
-{id:5,name:"Parfum 5",image:"parfum5.png",price:10},
-{id:6,name:"Parfum 6",image:"parfum6.png",price:10},
-{id:7,name:"Parfum 7",image:"parfum7.png",price:10},
-{id:8,name:"Parfum 8",image:"parfum8.png",price:10},
-{id:9,name:"Parfum 9",image:"parfum9.png",price:10},
-{id:10,name:"Parfum 10",image:"parfum10.png",price:10}
-];
-
-const cart={};
-const selectedQty={};
-let toastTimer;
-products.forEach(p=>selectedQty[p.id]=1);
-
-const money=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
-
-function showToast(message){
-const toast=document.getElementById("toast");
-toast.textContent=message;
-toast.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
-}
-
-function renderProducts(){
-document.getElementById("products").innerHTML=products.map(p=>`
-<article class="product">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">${p.price>0?money(p.price):"Prix à définir"}</div>
-<div class="quantity">
-<button type="button" aria-label="Diminuer" onclick="changeSelected(${p.id},-1)">−</button>
-<strong id="qty-${p.id}">1</strong>
-<button type="button" aria-label="Augmenter" onclick="changeSelected(${p.id},1)">+</button>
-</div>
-<button class="add" id="add-${p.id}" type="button" onclick="addToCart(${p.id})">Ajouter au panier</button>
-</article>`).join("");
-}
-
-function changeSelected(id,delta){
-selectedQty[id]=Math.max(1,Math.min(99,selectedQty[id]+delta));
-document.getElementById("qty-"+id).textContent=selectedQty[id];
-}
-
-function addToCart(id){
-cart[id]=(cart[id]||0)+selectedQty[id];
-const qty=selectedQty[id];
-selectedQty[id]=1;
-document.getElementById("qty-"+id).textContent=1;
-renderCart();
-
-const button=document.getElementById("add-"+id);
-button.textContent="Ajouté ✓";
-button.classList.add("added");
-showToast(products.find(p=>p.id===id).name+" ajouté au panier ✓");
-
-setTimeout(()=>{
-button.textContent="Ajouter au panier";
-button.classList.remove("added");
-},1600);
-}
-
-function changeCart(id,delta){
-cart[id]=(cart[id]||0)+delta;
-if(cart[id]<=0)delete cart[id];
-renderCart();
-}
-
-function removeFromCart(id){
-const p=products.find(x=>x.id===id);
-delete cart[id];
-renderCart();
-showToast(p.name+" supprimé du panier");
-}
-
-function renderCart(){
-const entries=Object.entries(cart);
-const area=document.getElementById("cart");
-const count=entries.reduce((sum,[id,qty])=>sum+qty,0);
-document.getElementById("cartCount").textContent=count;
-
-if(!entries.length){
-area.innerHTML='<div class="empty">🛒<br>Ton panier est vide.<br>Ajoute un parfum pour commencer !</div>';
-}else{
-area.innerHTML=entries.map(([id,qty])=>{
-const p=products.find(x=>x.id===Number(id));
-return `
-<div class="cart-item">
-<img src="${p.image}" alt="${p.name}">
-<div>
-<strong>${p.name}</strong>
-<div class="small">${money(p.price)} / unité</div>
-<div class="quantity">
-<button type="button" aria-label="Diminuer la quantité" onclick="changeCart(${p.id},-1)">−</button>
-<strong>${qty}</strong>
-<button type="button" aria-label="Augmenter la quantité" onclick="changeCart(${p.id},1)">+</button>
-</div>
-</div>
-<button class="remove" type="button" onclick="removeFromCart(${p.id})">Supprimer</button>
-</div>`;
-}).join("");
-}
-
-const total=entries.reduce((sum,[id,qty])=>{
-return sum+products.find(p=>p.id===Number(id)).price*qty;
-},0);
-document.getElementById("total").textContent="Total : "+money(total);
-}
-
-document.getElementById("orderForm").addEventListener("submit",async event=>{
-event.preventDefault();
-const status=document.getElementById("status");
-const button=document.getElementById("submitButton");
-const entries=Object.entries(cart);
-
-if(!entries.length){
-status.textContent="Ton panier est vide. Ajoute un parfum avant de commander.";
-return;
-}
-
-if(entries.some(([id])=>products.find(p=>p.id===Number(id)).price<=0)){
-status.textContent="Les prix doivent être renseignés avant de commander.";
-return;
-}
-
-const items=entries.map(([id,quantity])=>{
-const p=products.find(x=>x.id===Number(id));
-return{name:p.name,quantity,unitPrice:p.price,subtotal:p.price*quantity};
-});
-const total=items.reduce((sum,p)=>sum+p.subtotal,0);
-
-const payload={
-order:{
-pseudo:document.getElementById("pseudo").value.trim(),
-snapchat:document.getElementById("snap").value.trim(),
-address:document.getElementById("address").value.trim(),
-deliveryDate:document.getElementById("date").value,
-deliveryMoment:document.getElementById("moment").value,
-details:document.getElementById("details").value.trim(),
-items,total
-}
+// TARIFS
+const prices={
+ 1:10,
+ 2:20,
+ 5:40,
+ 10:80,
+ 25:200,
+ 50:350
 };
 
-button.disabled=true;
-button.textContent="Envoi en cours...";
-status.textContent="Transmission de ta commande...";
-status.style.color="#555";
+// DEUX PRODUITS UNIQUEMENT
+const products=[
+ {
+  id:1,
+  name:"Produit 1",
+  image:"produit1.png"
+ },
+ {
+  id:2,
+  name:"Produit 2",
+  image:"produit2.png"
+ }
+];
 
-try{
-const response=await fetch(WORKER_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(payload)
+// Sélections
+const selectedQty={
+ 1:1,
+ 2:1
+};
+
+// Panier : chaque lot est conservé séparément
+let cart=[];
+let nextLineId=1;
+let toastTimer;
+
+const money=n=>n.toLocaleString("fr-FR",{
+ style:"currency",
+ currency:"EUR"
 });
-const result=await response.json().catch(()=>({}));
-if(!response.ok||!result.ok)throw new Error("Échec");
 
-status.textContent="Commande envoyée avec succès ! Merci ❤️";
-status.style.color="green";
-Object.keys(cart).forEach(id=>delete cart[id]);
-renderCart();
-event.target.reset();
-showToast("Commande envoyée avec succès ✓");
-}catch(error){
-status.textContent="Impossible d'envoyer la commande. Réessaie plus tard.";
-status.style.color="#b42318";
-}finally{
-button.disabled=false;
-button.textContent="Valider ma commande";
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>{
+  toast.classList.remove("show");
+ },2200);
 }
+
+// AFFICHAGE DES PRODUITS
+function renderProducts(){
+
+ document.getElementById("products").innerHTML=
+ products.map(p=>`
+
+ <article class="product">
+
+ <img src="${p.image}" alt="${p.name}">
+
+ <h3>${p.name}</h3>
+
+ <p class="small">Choisis ta quantité :</p>
+
+ <div class="chips">
+ ${Object.keys(prices).map(q=>`
+  <button
+   type="button"
+   class="chip ${selectedQty[p.id]==q?"selected":""}"
+   onclick="selectQty(${p.id},${q})">
+   ${q}
+  </button>
+ `).join("")}
+ </div>
+
+ <div class="price" id="price-${p.id}">
+ ${money(prices[selectedQty[p.id]])}
+ </div>
+
+ <p class="small">Prix selon la quantité sélectionnée.</p>
+
+ <button
+  class="add"
+  id="add-${p.id}"
+  type="button"
+  onclick="addToCart(${p.id})">
+  Ajouter au panier
+ </button>
+
+ </article>
+
+ `).join("");
+}
+
+// CHOISIR UNE QUANTITÉ
+function selectQty(id,qty){
+
+ selectedQty[id]=qty;
+
+ const product=products.find(p=>p.id===id);
+
+ document.getElementById("price-"+id).textContent=
+ money(prices[qty]);
+
+ const card=document.querySelectorAll(".product")[id-1];
+
+ card.querySelectorAll(".chip").forEach(button=>{
+  button.classList.toggle(
+   "selected",
+   Number(button.textContent)===qty
+  );
+ });
+
+}
+
+// AJOUTER UN LOT AU PANIER
+function addToCart(id){
+
+ const product=products.find(p=>p.id===id);
+ const qty=selectedQty[id];
+
+ const existing=cart.find(item=>
+  item.productId===id && item.packQty===qty
+ );
+
+ if(existing){
+  existing.packs++;
+ }else{
+  cart.push({
+   lineId:nextLineId++,
+   productId:id,
+   packQty:qty,
+   price:prices[qty],
+   packs:1
+  });
+ }
+
+ renderCart();
+
+ showToast(product.name+" ajouté au panier ✓");
+}
+
+// MODIFIER LE NOMBRE DE LOTS
+function changeCart(lineId,delta){
+
+ const item=cart.find(x=>x.lineId===lineId);
+
+ if(!item)return;
+
+ item.packs+=delta;
+
+ if(item.packs<=0){
+  cart=cart.filter(x=>x.lineId!==lineId);
+ }
+
+ renderCart();
+}
+
+// SUPPRIMER UN ARTICLE
+function removeFromCart(lineId){
+
+ cart=cart.filter(x=>x.lineId!==lineId);
+
+ renderCart();
+
+ showToast("Article supprimé du panier");
+}
+
+// AFFICHER LE PANIER
+function renderCart(){
+
+ const area=document.getElementById("cart");
+
+ const totalUnits=cart.reduce((sum,item)=>
+  sum+item.packQty*item.packs,0
+ );
+
+ document.getElementById("cartCount").textContent=totalUnits;
+
+ if(!cart.length){
+
+  area.innerHTML=`
+   <div class="empty">
+   🛒<br>
+   Ton panier est vide.<br>
+   Ajoute un produit pour commencer !
+   </div>
+  `;
+
+ }else{
+
+  area.innerHTML=cart.map(item=>{
+
+   const p=products.find(x=>x.id===item.productId);
+
+   return `
+
+   <div class="cart-item">
+
+    <img src="${p.image}" alt="${p.name}">
+
+    <div>
+
+     <strong>${p.name}</strong>
+
+     <div class="small">
+      Lot de ${item.packQty} · ${money(item.price)}
+     </div>
+
+     <div class="quantity">
+
+      <button type="button"
+       onclick="changeCart(${item.lineId},-1)">−</button>
+
+      <strong>${item.packs} lot(s)</strong>
+
+      <button type="button"
+       onclick="changeCart(${item.lineId},1)">+</button>
+
+     </div>
+
+     <div class="small">
+      Sous-total : ${money(item.price*item.packs)}
+     </div>
+
+    </div>
+
+    <button class="remove" type="button"
+     onclick="removeFromCart(${item.lineId})">
+     Supprimer
+    </button>
+
+   </div>
+
+   `;
+
+  }).join("");
+
+ }
+
+ const total=cart.reduce((sum,item)=>
+  sum+item.price*item.packs,0
+ );
+
+ document.getElementById("total").textContent=
+ "Total : "+money(total);
+}
+
+// ENVOI DE LA COMMANDE
+document.getElementById("orderForm").addEventListener(
+ "submit",
+ async event=>{
+
+ event.preventDefault();
+
+ const status=document.getElementById("status");
+ const button=document.getElementById("submitButton");
+
+ if(!cart.length){
+  status.textContent="Ton panier est vide. Ajoute un produit avant de commander.";
+  return;
+ }
+
+ const items=cart.map(item=>{
+
+  const p=products.find(x=>x.id===item.productId);
+
+  return {
+   name:p.name+" - Lot de "+item.packQty,
+   quantity:item.packs,
+   unitPrice:item.price,
+   subtotal:item.price*item.packs
+  };
+
+ });
+
+ const total=items.reduce((sum,item)=>
+  sum+item.subtotal,0
+ );
+
+ const payload={
+  order:{
+   pseudo:document.getElementById("pseudo").value.trim(),
+   snapchat:document.getElementById("snap").value.trim(),
+   address:document.getElementById("address").value.trim(),
+   deliveryDate:document.getElementById("date").value,
+   deliveryMoment:document.getElementById("moment").value,
+   details:document.getElementById("details").value.trim(),
+   items,
+   total
+  }
+ };
+
+ button.disabled=true;
+ button.textContent="Envoi en cours...";
+
+ status.textContent="Transmission de ta commande...";
+ status.style.color="#806080";
+
+ try{
+
+  const response=await fetch(WORKER_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+
+  const result=await response.json().catch(()=>({}));
+
+  if(!response.ok||!result.ok){
+   throw new Error("Échec");
+  }
+
+  status.textContent="Commande envoyée avec succès ! Merci ❤️";
+  status.style.color="#39865e";
+
+  cart=[];
+  renderCart();
+
+  event.target.reset();
+
+  showToast("Commande envoyée avec succès ✓");
+
+ }catch(error){
+
+  status.textContent="Impossible d'envoyer la commande. Réessaie plus tard.";
+  status.style.color="#b42318";
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Valider ma commande";
+
+ }
+
 });
 
+// INITIALISATION
 renderProducts();
 renderCart();
+
 </script>
+
 </body>
 </html>
