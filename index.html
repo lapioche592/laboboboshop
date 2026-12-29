@@ -6,833 +6,301 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8e1ef">
 <title>LaboboboboShop</title>
-
 <style>
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background:
-    linear-gradient(rgba(255,249,252,.18), rgba(255,249,252,.22)),
-    url("back.png") center / cover fixed;
-  color: #59445f;
-  font-family: Arial, sans-serif;
-}
-
-/* HEADER COMPACT */
-header {
-  background: rgba(248,225,239,.78);
-  text-align: center;
-  padding: 3px 12px;
-  border-bottom: 1px solid #e8c9e2;
-  box-shadow: 0 3px 12px rgba(120,70,120,.10);
-}
-
-.site-logo {
-  width: min(210px, 60vw);
-  max-height: 75px;
-  object-fit: contain;
-  display: block;
-  margin: auto;
-}
-
-header p {
-  color: #806080;
-  margin: 2px 0 5px;
-  font-size: 13px;
-}
-
-/* NAVIGATION */
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: rgba(255,245,252,.94);
-  padding: 12px;
-  display: flex;
-  justify-content: center;
-  gap: 25px;
-  box-shadow: 0 3px 12px rgba(120,70,120,.12);
-  border-bottom: 1px solid #efd9ec;
-}
-
-nav a {
-  color: #925b91;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
-}
-
-nav a:hover {
-  color: #d05ca7;
-}
-
-.cart-count {
-  background: linear-gradient(135deg,#d58bc4,#a98ad9);
-  color: white;
-  border-radius: 20px;
-  padding: 5px 11px;
-}
-
-/* CONTENU */
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 15px;
-}
-
-h2 {
-  color: #a45b9b;
-  margin-top: 30px;
-}
-
-/* PRODUITS ET PANNEAUX */
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 20px;
-}
-
-.product,
-.panel {
-  background: rgba(255,246,253,.91);
-  border: 1px solid #eac5e5;
-  border-radius: 13px;
-  padding: 17px;
-  box-shadow: 0 5px 20px rgba(145,80,145,.13);
-  transition: transform .2s, box-shadow .2s;
-}
-
-.product:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 24px rgba(170,90,160,.20);
-}
-
-.product img {
-  width: 100%;
-  height: 230px;
-  object-fit: contain;
-  background: rgba(255,255,255,.75);
-  border-radius: 9px;
-}
-
-.product h3 {
-  color: #92558e;
-}
-
-.price {
-  font-size: 23px;
-  font-weight: bold;
-  color: #c05ba7;
-  margin: 12px 0;
-}
-
-.small {
-  color: #927b94;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* CHOIX DES QUANTITÉS */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 15px 0;
-}
-
-.chip {
-  border: 1px solid #d9a8d4;
-  background: linear-gradient(135deg,#fff1fb,#f9e3f5);
-  color: #91568f;
-  padding: 10px 15px;
-  border-radius: 25px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: .2s;
-}
-
-.chip:hover {
-  background: #e8c0e4;
-  transform: scale(1.04);
-}
-
-.chip.selected {
-  background: linear-gradient(135deg,#d76bb5,#a47bd3);
-  color: white;
-  border-color: transparent;
-}
-
-/* BOUTONS COLORÉS */
-.add,
-.submit {
-  width: 100%;
-  background: linear-gradient(120deg,#df72b9,#ad7cdb);
-  color: white;
-  border: 0;
-  border-radius: 11px;
-  padding: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 15px;
-  box-shadow: 0 4px 12px rgba(180,90,170,.20);
-  transition: .2s;
-}
-
-.add:hover,
-.submit:hover {
-  background: linear-gradient(120deg,#cf58a9,#9464ce);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(160,80,160,.28);
-}
-
-.add.added {
-  background: linear-gradient(120deg,#72c7a2,#91b9a5);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-/* PANIER */
-.cart-item {
-  display: grid;
-  grid-template-columns: 60px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  border-bottom: 1px solid #efd9ec;
-  padding: 14px 0;
-}
-
-.cart-item img {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  background: #fff3fb;
-  border-radius: 8px;
-}
-
-.quantity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 8px 0;
-}
-
-.quantity button,
-.remove {
-  border: 0;
-  border-radius: 8px;
-  padding: 8px 12px;
-  cursor: pointer;
-  background: #e8c9eb;
-  color: #754d83;
-  font-weight: bold;
-}
-
-.quantity button:hover {
-  background: #d7a8df;
-}
-
-.remove {
-  background: #f5cbd9;
-  color: #a34d72;
-  font-size: 12px;
-}
-
-.total {
-  font-size: 25px;
-  font-weight: bold;
-  text-align: right;
-  margin-top: 20px;
-  color: #a34e96;
-}
-
-/* FORMULAIRES */
-label {
-  display: block;
-  font-weight: bold;
-  margin: 15px 0 6px;
-  color: #925b91;
-}
-
-input,
-textarea,
-select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #dfb9dc;
-  border-radius: 9px;
-  font-size: 16px;
-  background: rgba(255,248,253,.95);
-  color: #594b5b;
-  outline: none;
-  transition: .2s;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #c46ab5;
-  box-shadow: 0 0 0 3px rgba(196,106,181,.14);
-}
-
-textarea {
-  min-height: 100px;
-}
-
-.empty {
-  text-align: center;
-  padding: 25px;
-  color: #927f92;
-}
-
-/* MESSAGE POPUP */
-#toast {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translate(-50%,20px);
-  background: linear-gradient(120deg,#d66bb4,#a47bd3);
-  color: white;
-  padding: 15px 22px;
-  border-radius: 13px;
-  box-shadow: 0 5px 20px rgba(130,70,130,.25);
-  opacity: 0;
-  pointer-events: none;
-  transition: .25s;
-  z-index: 20;
-  text-align: center;
-  max-width: 90%;
-}
-
-#toast.show {
-  opacity: 1;
-  transform: translate(-50%,0);
-}
-
-#status {
-  line-height: 1.5;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #927f92;
-}
-
-/* VERSION MOBILE */
+* { box-sizing: border-box; }
+body { margin:0; background:linear-gradient(rgba(255,249,252,.18),rgba(255,249,252,.22)),url("back.png") center/cover fixed; color:#59445f; font-family:Arial,sans-serif; }
+header { background:rgba(248,225,239,.78); text-align:center; padding:3px 12px; border-bottom:1px solid #e8c9e2; box-shadow:0 3px 12px rgba(120,70,120,.10); }
+.site-logo { width:min(210px,60vw); max-height:75px; object-fit:contain; display:block; margin:auto; }
+nav { position:sticky; top:0; z-index:5; background:rgba(255,245,252,.94); padding:12px; display:flex; justify-content:center; gap:25px; box-shadow:0 3px 12px rgba(120,70,120,.12); border-bottom:1px solid #efd9ec; }
+nav a { color:#925b91; text-decoration:none; font-weight:bold; transition:.2s; }
+nav a:hover { color:#d05ca7; }
+.cart-count { background:linear-gradient(135deg,#d58bc4,#a98ad9); color:white; border-radius:20px; padding:5px 11px; }
+main { max-width:1100px; margin:auto; padding:20px 15px; }
+h2 { color:#a45b9b; margin-top:30px; }
+.products { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+.product,.panel { background:rgba(255,246,253,.91); border:1px solid #eac5e5; border-radius:13px; padding:17px; box-shadow:0 5px 20px rgba(145,80,145,.13); transition:transform .2s,box-shadow .2s; }
+.product:hover { transform:translateY(-4px); box-shadow:0 9px 24px rgba(170,90,160,.20); }
+.product img { width:100%; height:230px; object-fit:contain; background:rgba(255,255,255,.75); border-radius:9px; }
+.product h3 { color:#92558e; }
+.price { font-size:23px; font-weight:bold; color:#c05ba7; margin:12px 0; }
+.small { color:#927b94; font-size:13px; line-height:1.5; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:15px 0; }
+.chip { border:1px solid #d9a8d4; background:linear-gradient(135deg,#fff1fb,#f9e3f5); color:#91568f; padding:10px 15px; border-radius:25px; cursor:pointer; font-weight:bold; transition:.2s; }
+.chip:hover { background:#e8c0e4; transform:scale(1.04); }
+.chip.selected { background:linear-gradient(135deg,#d76bb5,#a47bd3); color:white; border-color:transparent; }
+.add,.submit { width:100%; background:linear-gradient(120deg,#df72b9,#ad7cdb); color:white; border:0; border-radius:11px; padding:14px; font-weight:bold; cursor:pointer; font-size:15px; box-shadow:0 4px 12px rgba(180,90,170,.20); transition:.2s; }
+.add:hover,.submit:hover { background:linear-gradient(120deg,#cf58a9,#9464ce); transform:translateY(-2px); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.cart-item { display:grid; grid-template-columns:60px 1fr auto; align-items:center; gap:12px; border-bottom:1px solid #efd9ec; padding:14px 0; }
+.cart-item img { width:60px; height:60px; object-fit:contain; background:#fff3fb; border-radius:8px; }
+.quantity { display:flex; align-items:center; gap:10px; margin:8px 0; }
+.quantity button,.remove { border:0; border-radius:8px; padding:8px 12px; cursor:pointer; background:#e8c9eb; color:#754d83; font-weight:bold; }
+.quantity button:hover { background:#d7a8df; }
+.remove { background:#f5cbd9; color:#a34d72; font-size:12px; }
+.total { font-size:25px; font-weight:bold; text-align:right; margin-top:20px; color:#a34e96; }
+label { display:block; font-weight:bold; margin:15px 0 6px; color:#925b91; }
+input,textarea,select { width:100%; padding:12px; border:1px solid #dfb9dc; border-radius:9px; font-size:16px; background:rgba(255,248,253,.95); color:#594b5b; outline:none; transition:.2s; }
+input:focus,textarea:focus,select:focus { border-color:#c46ab5; box-shadow:0 0 0 3px rgba(196,106,181,.14); }
+textarea { min-height:100px; }
+.empty { text-align:center; padding:25px; color:#927f92; }
+#toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); background:linear-gradient(120deg,#d66bb4,#a47bd3); color:white; padding:15px 22px; border-radius:13px; box-shadow:0 5px 20px rgba(130,70,130,.25); opacity:0; pointer-events:none; transition:.25s; z-index:20; text-align:center; max-width:90%; }
+#toast.show { opacity:1; transform:translate(-50%,0); }
+#status { line-height:1.5; }
+footer { text-align:center; padding:25px; color:#927f92; }
 @media screen and (max-width:600px) {
-  body {
-    background-attachment: scroll;
-  }
-
-  header {
-    padding: 2px 8px;
-  }
-
-  .site-logo {
-    width: 165px;
-    max-height: 58px;
-  }
-
-  header p {
-    font-size: 12px;
-    margin: 0 0 4px;
-  }
-
-  nav {
-    padding: 11px 8px;
-    gap: 20px;
-    font-size: 14px;
-  }
-
-  main {
-    padding: 12px;
-  }
-
-  h2 {
-    font-size: 21px;
-    margin-top: 24px;
-  }
-
-  .products {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .product,
-  .panel {
-    padding: 13px;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .product img {
-    height: 210px;
-  }
-
-  .chips {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 8px;
-  }
-
-  .chip {
-    padding: 12px 5px;
-    font-size: 14px;
-    width: 100%;
-  }
-
-  .cart-item {
-    grid-template-columns: 45px minmax(0,1fr);
-    gap: 8px;
-  }
-
-  .cart-item img {
-    width: 45px;
-    height: 45px;
-  }
-
-  .cart-item .remove {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .total {
-    font-size: 21px;
-  }
-
-  footer {
-    padding: 20px 10px;
-    font-size: 13px;
-  }
+  body { background-attachment:scroll; }
+  header { padding:2px 8px; }
+  .site-logo { width:165px; max-height:58px; }
+  nav { padding:11px 8px; gap:20px; font-size:14px; }
+  main { padding:12px; }
+  h2 { font-size:21px; margin-top:24px; }
+  .products { grid-template-columns:1fr; gap:14px; }
+  .product,.panel { padding:13px; width:100%; min-width:0; }
+  .product img { height:210px; }
+  .chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .chip { padding:12px 5px; font-size:14px; width:100%; }
+  .cart-item { grid-template-columns:45px minmax(0,1fr); gap:8px; }
+  .cart-item img { width:45px; height:45px; }
+  .cart-item .remove { grid-column:2; justify-self:start; }
+  .total { font-size:21px; }
+  footer { padding:20px 10px; font-size:13px; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
- <img class="site-logo" src="logo.png" alt="Logo boutique">
- <p></p>
+  <img class="site-logo" src="logo.png" alt="Logo boutique">
 </header>
-
 <nav>
- <a href="#boutique">Boutique</a>
- <a href="#panier">Mon panier <span class="cart-count" id="cartCount">0</span></a>
+  <a href="#boutique">Boutique</a>
+  <a href="#panier">Mon panier <span class="cart-count" id="cartCount">0</span></a>
 </nav>
-
 <main>
-
 <h2 id="boutique">✨ Nos produits</h2>
 <p class="small">Choisis ton produit, sélectionne ta quantité et ajoute-la au panier.</p>
-
 <div class="products" id="products"></div>
 
 <h2 id="panier">🛒 Mon panier</h2>
-
 <section class="panel">
- <div id="cart"></div>
- <div class="total" id="total">Total : 0,00 €</div>
- <p class="small">Tu peux ajouter plusieurs lots ou supprimer un article.</p>
+  <div id="cart"></div>
+  <div class="total" id="total">Total : 0,00 €</div>
+  <p class="small">Tu peux ajouter plusieurs lots ou supprimer un article.</p>
 </section>
 
 <h2 id="commande">📦 Finaliser ma commande</h2>
-
 <section class="panel">
 <form id="orderForm">
-
-<label for="pseudo">Ton pseudo</label>
-<input id="pseudo" maxlength="100" required>
-
-<label for="snap">Ton pseudo Snapchat</label>
-<input id="snap" maxlength="100" required>
-
-<label for="address">Adresse de livraison</label>
-<textarea id="address" maxlength="500" required></textarea>
-
-<label for="date">Date souhaitée de livraison</label>
-<input id="date" type="date" required>
-
-<label for="moment">Moment souhaité</label>
-<select id="moment" required>
-<option value="">Choisir un moment</option>
-<option>Matin</option>
-<option>Midi</option>
-<option>Après-midi</option>
-<option>Soir</option>
-<option>À convenir ensemble</option>
-</select>
-
-<label for="details">Informations complémentaires</label>
-<textarea id="details" maxlength="2000" placeholder="Une précision pour ta commande ?"></textarea>
-
-<button class="submit" id="submitButton" type="submit">
-Valider ma commande
-</button>
-
-<p id="status" role="status" aria-live="polite"></p>
-
+  <label for="pseudo">Ton pseudo</label>
+  <input id="pseudo" maxlength="100" required>
+  <label for="snap">Ton pseudo Snapchat</label>
+  <input id="snap" maxlength="100" required>
+  <label for="address">Adresse de livraison</label>
+  <textarea id="address" maxlength="500" required></textarea>
+  <label for="date">Date souhaitée de livraison</label>
+  <input id="date" type="date" required>
+  <label for="moment">Moment souhaité</label>
+  <select id="moment" required>
+    <option value="">Choisir un moment</option>
+    <option>Matin</option>
+    <option>Midi</option>
+    <option>Après-midi</option>
+    <option>Soir</option>
+    <option>À convenir ensemble</option>
+  </select>
+  <label for="details">Informations complémentaires</label>
+  <textarea id="details" maxlength="2000" placeholder="Une précision pour ta commande ?"></textarea>
+  <button class="submit" id="submitButton" type="submit">Valider ma commande</button>
+  <p id="status" role="status" aria-live="polite"></p>
 </form>
 </section>
-
 </main>
-
-<footer>LaboboboboShop · Un livreur prendra contact avec toi sur snapchat </footer>
-
+<footer>LaboboboboShop · Un livreur prendra contact avec toi sur snapchat</footer>
 <div id="toast" role="status"></div>
-
 <script>
+const WORKER_URL = "https://laboboboboshop1.blaisealaise6.workers.dev/submit";
 
-const WORKER_URL="https://laboboboboshop1.blaisealaise6.workers.dev/submit";
+// TARIFS (identiques à ceux du Worker)
+const prices = { 1: 10, 2: 20, 5: 40, 10: 80, 25: 200, 50: 350 };
 
-// TARIFS
-const prices={
- 1:10,
- 2:20,
- 5:40,
- 10:80,
- 25:200,
- 50:350
-};
-
-// DEUX PRODUITS UNIQUEMENT
-const products=[
- {
-  id:1,
-  name:"Dry critical Hash",
-  image:"produit1.png"
- },
- {
-  id:2,
-  name:"Amnesia Haze weed",
-  image:"produit2.png"
- }
+// Noms identiques à ceux de allowedProducts dans le Worker
+const products = [
+  { id: 1, name: "produit 1", image: "produit1.png" },
+  { id: 2, name: "produit 2", image: "produit2.png" }
 ];
 
-// Sélections
-const selectedQty={
- 1:1,
- 2:1
-};
-
-// Panier : chaque lot est conservé séparément
-let cart=[];
-let nextLineId=1;
+const selectedQty = { 1: 1, 2: 1 };
+let cart = [];
+let nextLineId = 1;
 let toastTimer;
 
-const money=n=>n.toLocaleString("fr-FR",{
- style:"currency",
- currency:"EUR"
-});
+const money = n => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>{
-  toast.classList.remove("show");
- },2200);
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
-// AFFICHAGE DES PRODUITS
-function renderProducts(){
-
- document.getElementById("products").innerHTML=
- products.map(p=>`
-
- <article class="product">
-
- <img src="${p.image}" alt="${p.name}">
-
- <h3>${p.name}</h3>
-
- <p class="small">Choisis ta quantité :</p>
-
- <div class="chips">
- ${Object.keys(prices).map(q=>`
-  <button
-   type="button"
-   class="chip ${selectedQty[p.id]==q?"selected":""}"
-   onclick="selectQty(${p.id},${q})">
-   ${q}
-  </button>
- `).join("")}
- </div>
-
- <div class="price" id="price-${p.id}">
- ${money(prices[selectedQty[p.id]])}
- </div>
-
- <p class="small">Prix selon la quantité sélectionnée.</p>
-
- <button
-  class="add"
-  id="add-${p.id}"
-  type="button"
-  onclick="addToCart(${p.id})">
-  Ajouter au panier
- </button>
-
- </article>
-
- `).join("");
+function renderProducts() {
+  document.getElementById("products").innerHTML = products.map(p => `
+    <article class="product">
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p class="small">Choisis ta quantité :</p>
+      <div class="chips">
+        ${Object.keys(prices).map(q => `
+          <button type="button" class="chip ${selectedQty[p.id] == q ? "selected" : ""}"
+            onclick="selectQty(${p.id},${q})">${q}</button>
+        `).join("")}
+      </div>
+      <div class="price" id="price-${p.id}">${money(prices[selectedQty[p.id]])}</div>
+      <p class="small">Prix selon la quantité sélectionnée.</p>
+      <button class="add" type="button" onclick="addToCart(${p.id})">Ajouter au panier</button>
+    </article>
+  `).join("");
 }
 
-// CHOISIR UNE QUANTITÉ
-function selectQty(id,qty){
-
- selectedQty[id]=qty;
-
- const product=products.find(p=>p.id===id);
-
- document.getElementById("price-"+id).textContent=
- money(prices[qty]);
-
- const card=document.querySelectorAll(".product")[id-1];
-
- card.querySelectorAll(".chip").forEach(button=>{
-  button.classList.toggle(
-   "selected",
-   Number(button.textContent)===qty
-  );
- });
-
-}
-
-// AJOUTER UN LOT AU PANIER
-function addToCart(id){
-
- const product=products.find(p=>p.id===id);
- const qty=selectedQty[id];
-
- const existing=cart.find(item=>
-  item.productId===id && item.packQty===qty
- );
-
- if(existing){
-  existing.packs++;
- }else{
-  cart.push({
-   lineId:nextLineId++,
-   productId:id,
-   packQty:qty,
-   price:prices[qty],
-   packs:1
+function selectQty(id, qty) {
+  selectedQty[id] = qty;
+  document.getElementById("price-" + id).textContent = money(prices[qty]);
+  const card = document.querySelectorAll(".product")[id - 1];
+  card.querySelectorAll(".chip").forEach(button => {
+    button.classList.toggle("selected", Number(button.textContent) === qty);
   });
- }
-
- renderCart();
-
- showToast(product.name+" ajouté au panier ✓");
 }
 
-// MODIFIER LE NOMBRE DE LOTS
-function changeCart(lineId,delta){
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const qty = selectedQty[id];
+  const existing = cart.find(item => item.productId === id && item.packQty === qty);
 
- const item=cart.find(x=>x.lineId===lineId);
+  if (existing) {
+    existing.packs = Math.min(existing.packs + 1, 99);
+  } else {
+    cart.push({ lineId: nextLineId++, productId: id, packQty: qty, price: prices[qty], packs: 1 });
+  }
 
- if(!item)return;
-
- item.packs+=delta;
-
- if(item.packs<=0){
-  cart=cart.filter(x=>x.lineId!==lineId);
- }
-
- renderCart();
+  renderCart();
+  showToast(product.name + " ajouté au panier ✓");
 }
 
-// SUPPRIMER UN ARTICLE
-function removeFromCart(lineId){
-
- cart=cart.filter(x=>x.lineId!==lineId);
-
- renderCart();
-
- showToast("Article supprimé du panier");
+function changeCart(lineId, delta) {
+  const item = cart.find(x => x.lineId === lineId);
+  if (!item) return;
+  item.packs = Math.min(item.packs + delta, 99);
+  if (item.packs <= 0) cart = cart.filter(x => x.lineId !== lineId);
+  renderCart();
 }
 
-// AFFICHER LE PANIER
-function renderCart(){
-
- const area=document.getElementById("cart");
-
- const totalUnits=cart.reduce((sum,item)=>
-  sum+item.packQty*item.packs,0
- );
-
- document.getElementById("cartCount").textContent=totalUnits;
-
- if(!cart.length){
-
-  area.innerHTML=`
-   <div class="empty">
-   🛒<br>
-   Ton panier est vide.<br>
-   Ajoute un produit pour commencer !
-   </div>
-  `;
-
- }else{
-
-  area.innerHTML=cart.map(item=>{
-
-   const p=products.find(x=>x.id===item.productId);
-
-   return `
-
-   <div class="cart-item">
-
-    <img src="${p.image}" alt="${p.name}">
-
-    <div>
-
-     <strong>${p.name}</strong>
-
-     <div class="small">
-      Lot de ${item.packQty} · ${money(item.price)}
-     </div>
-
-     <div class="quantity">
-
-      <button type="button"
-       onclick="changeCart(${item.lineId},-1)">−</button>
-
-      <strong>${item.packs} lot(s)</strong>
-
-      <button type="button"
-       onclick="changeCart(${item.lineId},1)">+</button>
-
-     </div>
-
-     <div class="small">
-      Sous-total : ${money(item.price*item.packs)}
-     </div>
-
-    </div>
-
-    <button class="remove" type="button"
-     onclick="removeFromCart(${item.lineId})">
-     Supprimer
-    </button>
-
-   </div>
-
-   `;
-
-  }).join("");
-
- }
-
- const total=cart.reduce((sum,item)=>
-  sum+item.price*item.packs,0
- );
-
- document.getElementById("total").textContent=
- "Total : "+money(total);
+function removeFromCart(lineId) {
+  cart = cart.filter(x => x.lineId !== lineId);
+  renderCart();
+  showToast("Article supprimé du panier");
 }
 
-// ENVOI DE LA COMMANDE
-document.getElementById("orderForm").addEventListener(
- "submit",
- async event=>{
+function renderCart() {
+  const area = document.getElementById("cart");
 
- event.preventDefault();
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.packQty * item.packs, 0);
 
- const status=document.getElementById("status");
- const button=document.getElementById("submitButton");
+  if (!cart.length) {
+    area.innerHTML = `<div class="empty">🛒<br>Ton panier est vide.<br>Ajoute un produit pour commencer !</div>`;
+  } else {
+    area.innerHTML = cart.map(item => {
+      const p = products.find(x => x.id === item.productId);
+      return `
+        <div class="cart-item">
+          <img src="${p.image}" alt="${p.name}">
+          <div>
+            <strong>${p.name}</strong>
+            <div class="small">Lot de ${item.packQty} · ${money(item.price)}</div>
+            <div class="quantity">
+              <button type="button" onclick="changeCart(${item.lineId},-1)">−</button>
+              <strong>${item.packs} lot(s)</strong>
+              <button type="button" onclick="changeCart(${item.lineId},1)">+</button>
+            </div>
+            <div class="small">Sous-total : ${money(item.price * item.packs)}</div>
+          </div>
+          <button class="remove" type="button" onclick="removeFromCart(${item.lineId})">Supprimer</button>
+        </div>`;
+    }).join("");
+  }
 
- if(!cart.length){
-  status.textContent="Ton panier est vide. Ajoute un produit avant de commander.";
-  return;
- }
+  const total = cart.reduce((sum, item) => sum + item.price * item.packs, 0);
+  document.getElementById("total").textContent = "Total : " + money(total);
+}
 
- const items=cart.map(item=>{
+document.getElementById("orderForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-  const p=products.find(x=>x.id===item.productId);
+  const form = event.target;
+  const status = document.getElementById("status");
+  const button = document.getElementById("submitButton");
+  const value = id => document.getElementById(id).value.trim();
 
-  return {
-   name:p.name+" - Lot de "+item.packQty,
-   quantity:item.packs,
-   unitPrice:item.price,
-   subtotal:item.price*item.packs
+  if (!cart.length) {
+    status.textContent = "Ton panier est vide. Ajoute un produit avant de commander.";
+    return;
+  }
+
+  const items = cart.map(item => ({
+    name: products.find(x => x.id === item.productId).name,
+    lot: item.packQty,
+    quantity: item.packs,
+    unitPrice: item.price
+  }));
+
+  const payload = {
+    order: {
+      pseudo: value("pseudo"),
+      snapchat: value("snap"),
+      address: value("address"),
+      deliveryDate: value("date"),
+      deliveryMoment: value("moment"),
+      details: value("details"),
+      items
+    }
   };
 
- });
+  button.disabled = true;
+  button.textContent = "Envoi en cours...";
+  status.textContent = "Transmission de ta commande...";
+  status.style.color = "#806080";
 
- const total=items.reduce((sum,item)=>
-  sum+item.subtotal,0
- );
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
 
- const payload={
-  order:{
-   pseudo:document.getElementById("pseudo").value.trim(),
-   snapchat:document.getElementById("snap").value.trim(),
-   address:document.getElementById("address").value.trim(),
-   deliveryDate:document.getElementById("date").value,
-   deliveryMoment:document.getElementById("moment").value,
-   details:document.getElementById("details").value.trim(),
-   items,
-   total
+    // Le Worker répond avec "success", pas "ok"
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Erreur " + response.status);
+    }
+
+    status.textContent = "Commande envoyée avec succès ! Merci ❤️";
+    status.style.color = "#39865e";
+    cart = [];
+    renderCart();
+    form.reset();
+    showToast("Commande envoyée avec succès ✓");
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Impossible d'envoyer la commande : " + error.message;
+    status.style.color = "#b42318";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Valider ma commande";
   }
- };
-
- button.disabled=true;
- button.textContent="Envoi en cours...";
-
- status.textContent="Transmission de ta commande...";
- status.style.color="#806080";
-
- try{
-
-  const response=await fetch(WORKER_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(payload)
-  });
-
-  const result=await response.json().catch(()=>({}));
-
-  if(!response.ok||!result.ok){
-   throw new Error("Échec");
-  }
-
-  status.textContent="Commande envoyée avec succès ! Merci ❤️";
-  status.style.color="#39865e";
-
-  cart=[];
-  renderCart();
-
-  event.target.reset();
-
-  showToast("Commande envoyée avec succès ✓");
-
- }catch(error){
-
-  status.textContent="Impossible d'envoyer la commande. Réessaie plus tard.";
-  status.style.color="#b42318";
-
- }finally{
-
-  button.disabled=false;
-  button.textContent="Valider ma commande";
-
- }
-
 });
 
-// INITIALISATION
 renderProducts();
 renderCart();
-
 </script>
-
 </body>
 </html>
